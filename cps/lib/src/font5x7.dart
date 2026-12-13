@@ -1,7 +1,7 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Die N8schicht
 //
-// Die 5x7-Schrift der N8-Firmware (aus N8-GD-73 firmware/n8/font.py übernommen, dort GPL-3.0-or-later), je Zeichen 5 Spalten, Bit 0 oben,
+// Die 5x7-Schrift der N8-Firmware (aus N8-GD-73 firmware/n8/font.py übernommen; von Die N8schicht hier unter MIT freigegeben), je Zeichen 5 Spalten, Bit 0 oben,
 // Index = ASCII 0-127. Sonderzeichen: 0x01 Ä, 0x02 Ö, 0x03 Ü, 0x10 ä, 0x11 ö, 0x12 ü, 0x13 Pfeil rechts.
 const font5x7 = <List<int>>[
   [0x02, 0x01, 0x51, 0x09, 0x06],
