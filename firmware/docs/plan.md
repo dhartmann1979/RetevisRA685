@@ -2,7 +2,7 @@
 
 | # | Schritt | Stand |
 |---|---|---|
-| 1 | Hardware aus der Werks-Firmware bestimmen (MCU, Pins, Display, Funkchip, EEPROM, Tasten) | ✅ [hardware.md](hardware.md) |
+| 1 | Hardware aus der Werks-Firmware bestimmen (MCU, Pins, Display, Funkchip, EEPROM, Tasten) | ✅ [hardware.md](../../docs/hardware.md) |
 | 2 | Grundgerüst: HAL GD32F3x0, Display, EEPROM, BK48xx-Bus, Tastenfeld, Codeplug lesen, N8-Anzeige, Simulator | ✅ 0.1 |
 | 3 | Flash-Weg klären: Bootloader-Protokoll (Update-Tool, Mitschnitt oder SWD-Dump des Bootloaders) | ⏳ offen |
 | 4 | Erste Inbetriebnahme am Gerät: Testbild (Spaltenversatz), Tastentest, EEPROM lesen, RSSI | ⏳ braucht 3 |

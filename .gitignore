@@ -1,10 +1,18 @@
-/target
-/sim/target
-/build/
-*.bin
+# Keine Dumps, Backups oder Stock-Firmware ins Repo: Kalibrierung und Codeplug sind gerätegebunden
 *.binX
-*.BF
-__pycache__/
-# Werks-Firmware, Speicherabbilder und Disassembly gehören nicht ins Repo
-/dumps/
+*.binx
+*eeprom*.bin
+*codeplug*.bin
+*.dat
+backups/
+# Flutter
+cps/build/
+cps/.dart_tool/
+cps/.flutter-plugins-dependencies
+cps/.idea/
+*.iml
+# Firmware (Rust)
+firmware/target/
+firmware/sim/target/
+firmware/build/
 *.lst
