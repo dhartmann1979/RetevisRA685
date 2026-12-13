@@ -1,0 +1,10 @@
+/target
+/sim/target
+/build/
+*.bin
+*.binX
+*.BF
+__pycache__/
+# Werks-Firmware, Speicherabbilder und Disassembly gehören nicht ins Repo
+/dumps/
+*.lst
