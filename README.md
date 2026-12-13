@@ -1,0 +1,42 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Die N8schicht -->
+# N8-RA685
+
+CPS und Firmware-Flasher für das **Retevis RA685** im N8-Design, mit **DualWatch**. Ein Projekt von **Die N8schicht**.
+Aufbau und Design folgen der N8-GD-73-App, das DualWatch-Konzept der N8-GD-88.
+
+<p align="center">
+  <img src="docs/mockups/display_uebersicht.png" width="700" alt="DualWatch-Anzeige der N8-RA685-Firmware (Entwurf)">
+</p>
+
+## Stand
+
+| Bereich | Stand |
+|---|---|
+| Codeplug lesen/schreiben | Fertig für Originalfirmware 01.005: 128 Kanäle mit Namen, Tönen, Ablage. Unbekannte Felder bleiben Byte für Byte erhalten. Geschrieben wird nur 0x0000-0x1C1F |
+| Backup | Jedes Lesen sichert das ganze EEPROM (8 KiB) mit Kalibrierung |
+| DualWatch | Einstellungen und Live-Vorschau des Displays in der CPS. Gespeichert wird ein 16-Byte-Block für die N8-Firmware, sobald diese seine Adresse festlegt |
+| Firmware flashen | Backup, Prüfung der Datei (binX/bin, Vektortabelle, 0x08002000) und Sprung in den Update-Modus fertig. **Schreiben ist gesperrt**, bis das Bootloader-Protokoll am Gerät bestätigt ist |
+| Display | Annahme 128x64 monochrom, noch nicht am Gerät bestätigt |
+
+## Bauen
+
+```
+cd cps
+flutter pub get
+flutter test
+flutter run -d linux        # oder windows / macos
+```
+
+## Gerät und Protokoll
+
+- MCU: Cortex-M0 (STM32F030-Klasse oder AT32F421), 64 KiB Flash. 8 KiB Bootloader ab 0x08000000, App ab 0x08002000.
+- Programmierkabel: 9600 8N1. `E`, dann `PROGROMWLTU` (Antwort endet mit 0x06), `F` liefert 8 Byte Kennung.
+  Lesen `R addr16 0x40` (Antwort 4 Byte Kopf + 64 Byte), Schreiben `W addr16 0x20` + 32 Byte (ACK 0x06).
+- `U` + `UPDATE` setzt EEPROM[0x1EA0] = 0x55 und startet den Bootloader.
+- EEPROM: Kanäle 0x0000 (16 Byte, BCD LE in 10 Hz), Namen 0x0C00, Einstellungen 0x1A00, Kalibrierung ab 0x1D00,
+  Kennung 0x1FD0. Details: [cps/lib/src/clone.dart](cps/lib/src/clone.dart), [cps/lib/src/codeplug.dart](cps/lib/src/codeplug.dart).
+
+## Entwürfe
+
+[docs/mockups](docs/mockups): DualWatch-Bildschirme (128x64), erzeugt mit `render.py` und der 5x7-Schrift der N8-GD-73.

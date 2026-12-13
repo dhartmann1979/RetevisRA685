@@ -1,0 +1,13 @@
+# Keine Dumps, Backups oder Stock-Firmware ins Repo: Kalibrierung und Codeplug sind gerätegebunden
+*.binX
+*.binx
+*eeprom*.bin
+*codeplug*.bin
+*.dat
+backups/
+# Flutter
+cps/build/
+cps/.dart_tool/
+cps/.flutter-plugins-dependencies
+cps/.idea/
+*.iml
