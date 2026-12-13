@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Die N8schicht
 //
 // Ein 128x64-Display im Speicher und die DualWatch-Bildschirme der N8-RA685-Firmware, so wie die CPS sie in der
-// Vorschau zeigt. Die Displaygröße ist eine Annahme, bis sie am Gerät bestätigt ist. Gleiche Aufteilung wie die
+// Vorschau zeigt (128x64 monochrom, ST7565/UC1701-artig, aus der Originalfirmware bestätigt). Gleiche Aufteilung wie die
 // Entwürfe (docs/mockups): Statusleiste 0-8, A 9-31, Trennlinie 32, B 34-56, Fußzeile 57-63.
 import 'font5x7.dart';
 

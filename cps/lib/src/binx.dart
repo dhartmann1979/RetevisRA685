@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Die N8schicht
 //
 // Firmware-Dateien fürs RA685. Retevis liefert .binX: das App-Abbild, jedes Byte mit 0x03 XOR-verknüpft. Dekodiert
-// beginnt es mit der Cortex-M0-Vektortabelle und gehört nach 0x08002000; davor liegen 8 KiB Bootloader, die der
+// beginnt es mit der Cortex-M-Vektortabelle (GD32F3x0) und gehört nach 0x08002000; davor liegen 8 KiB Bootloader, die der
 // Flasher nie schreibt. Eine N8-Firmware kommt als .bin (Klartext) und wird beim Flashen genauso geprüft.
 import 'dart:typed_data';
 
@@ -13,7 +13,7 @@ class FirmwareImage {
   static const loadAddress = 0x08002000;
   static const flashEnd = 0x08010000; // 64 KiB
   static const maxSize = flashEnd - loadAddress; // 56 KiB
-  static const ramStart = 0x20000000, ramEnd = 0x20004000; // 8 KiB beim STM32F030, 16 KiB beim AT32F421
+  static const ramStart = 0x20000000, ramEnd = 0x20004000; // GD32F330: 8 KiB RAM; etwas Luft nach oben für Varianten
 
   final String name;
   /// Klartext (dekodiert)
