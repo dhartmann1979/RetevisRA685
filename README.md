@@ -37,6 +37,19 @@ flutter run -d linux        # oder windows / macos
 - EEPROM: Kanäle 0x0000 (16 Byte, BCD LE in 10 Hz), Namen 0x0C00, Einstellungen 0x1A00, Kalibrierung ab 0x1D00,
   Kennung 0x1FD0. Details: [cps/lib/src/clone.dart](cps/lib/src/clone.dart), [cps/lib/src/codeplug.dart](cps/lib/src/codeplug.dart).
 
+## Firmware
+
+Die N8-Firmware fürs RA685 liegt in [firmware/](firmware/README.md): Rust, aufgebaut nach dem Vorbild
+von N8-K5Plus, Anzeige im Stil der N8-GD-88 mit DualWatch. Stand 0.1 ist ein Grundgerüst für die
+erste Inbetriebnahme und noch nicht am Gerät geprüft. Die Hardware (Pinbelegung, Bausteine, Tasten,
+EEPROM) steht in [docs/hardware.md](docs/hardware.md).
+
+<p align="center">
+  <img src="firmware/docs/screenshots/02-dual-bereit.png" width="256" alt="Firmware: DualWatch bereit">
+  <img src="firmware/docs/screenshots/03-dual-empfang-b.png" width="256" alt="Firmware: Empfang auf B">
+  <img src="firmware/docs/screenshots/04-dual-senden-a.png" width="256" alt="Firmware: Senden auf A">
+</p>
+
 ## Entwürfe
 
 [docs/mockups](docs/mockups): DualWatch-Bildschirme (128x64), erzeugt mit `render.py` und der 5x7-Schrift der N8-GD-73.

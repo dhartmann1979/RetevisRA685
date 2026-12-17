@@ -11,3 +11,8 @@ cps/.dart_tool/
 cps/.flutter-plugins-dependencies
 cps/.idea/
 *.iml
+# Firmware (Rust)
+firmware/target/
+firmware/sim/target/
+firmware/build/
+*.lst

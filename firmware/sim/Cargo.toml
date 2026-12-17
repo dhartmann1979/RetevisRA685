@@ -1,0 +1,13 @@
+# N8-RA685 Simulator: zeichnet die echten Bildschirme der Firmware (src/ui) auf dem PC
+# und speichert sie als PNG. Aufruf: tools/make_screenshots.sh
+[workspace]
+
+[package]
+name = "n8ra685-sim"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+embedded-graphics = "0.8"
+png = "0.17"
