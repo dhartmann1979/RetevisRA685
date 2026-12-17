@@ -23,7 +23,7 @@ Basis: <a href="https://github.com/dhartmann1979/N8-Baofeng-K5Plus">N8-K5Plus</a
 
 ## Gerät
 
-Alles zur Hardware (GD32F3x0, BK48xx, ST7565-Display 128x64, EEPROM 24C64, Pinbelegung, Tasten,
+Alles zur Hardware (GD32F3x0, BK4815, ST7565-Display 128x64, EEPROM 24C64, Pinbelegung, Tasten,
 Update-Weg) steht in [docs/hardware.md](../docs/hardware.md).
 
 ## Bauen
@@ -42,7 +42,7 @@ Braucht Rust (stable, Ziel `thumbv7em-none-eabi`, Komponente `llvm-tools`) und P
 |---|---|
 | `src/hal` | GPIO und Takte des GD32F3x0 |
 | `src/board` | Pinbelegung und Tastenfeld des RA685 |
-| `src/drivers` | Display (ST7565-Art), EEPROM 24C64, Funkchip BK48xx |
+| `src/drivers` | Display (ST7565-Art), EEPROM 24C64, Funkchip BK4815 |
 | `src/codeplug.rs` | Codeplug im Werksformat (wie CHIRP, Treiber `ga510`) |
 | `src/ui` | N8-Anzeige: Startbild, Hauptanzeige mit DualWatch, Tastentest |
 | `sim` | Simulator, zeichnet die Firmware-Bildschirme als PNG |
