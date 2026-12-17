@@ -27,8 +27,27 @@ pub const LCD_CS: Pin = pb(10);
 pub const LCD_A0: Pin = pb(0);
 pub const LCD_SCK: Pin = pa(12);
 pub const LCD_SDA: Pin = pa(11);
-/// Hintergrundbeleuchtung (Werk: PWM über TIMER2_CH1, hier vorerst nur ein/aus)
-pub const BACKLIGHT: Pin = pa(7);
+/// Hintergrundbeleuchtung (ein/aus, Werks-FW 0x8007e94)
+pub const BACKLIGHT: Pin = pb(15);
+
+/// Sendeleistung (APC): PWM über TIMER2_CH1 (AF1). Muss außerhalb des Sendens LOW bleiben.
+pub const TX_APC: Pin = pa(7);
+
+// HF-Wege (Werks-FW 0x8009014): Empfangszweige aktiv low, Sende-PA aktiv high
+pub const RX_UHF_N: Pin = pa(0);
+pub const RX_VHF_N: Pin = pa(15);
+pub const TX_UHF: Pin = pf(6);
+pub const TX_VHF: Pin = pa(8);
+
+// LEDs und Taschenlampe
+pub const LED_TX_RED: Pin = pa(4);
+pub const LED_RX_GREEN: Pin = pc(14);
+pub const FLASHLIGHT: Pin = pc(15);
+
+/// Lautsprecherverstärker (Werks-FW 0x800ae68)
+pub const SPK_EN: Pin = pb(7);
+/// Akkuspannung an ADC_IN6
+pub const VBAT_ADC: Pin = pa(6);
 
 // EEPROM 24C64 (I²C 0xA0)
 pub const EE_SCL: Pin = pb(11);
@@ -49,8 +68,8 @@ pub const FONT_CS: Pin = pb(9);
 pub const FONT_SCK: Pin = pb(8);
 pub const FONT_IO: Pin = pc(13);
 
-/// Vermutlich NF-Verstärker (im Empfangsablauf umgeschaltet)
-pub const AUDIO_EN: Pin = pb(12);
+/// In den UKW-/CTCSS-Abläufen umgeschaltet, Rolle noch offen
+pub const PB12_UNKNOWN: Pin = pb(12);
 
 // Programmierkabel: USART1 an PA2/PA3 (AF1)
 pub const UART_TX: Pin = pa(2);
@@ -97,5 +116,42 @@ pub fn init() {
     }
     pa(5).input(Pull::None);
 
+    TX_APC.low();
+    rf_path(false, RfPath::Off);
     BACKLIGHT.high();
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum RfPath {
+    Off,
+    Rx,
+    Tx,
+}
+
+/// HF-Weg schalten wie die Werks-Firmware (0x8009014). `uhf` = Band über 300 MHz.
+pub fn rf_path(uhf: bool, mode: RfPath) {
+    match mode {
+        RfPath::Off => {
+            TX_UHF.low();
+            TX_VHF.low();
+            RX_UHF_N.high();
+            RX_VHF_N.high();
+        }
+        RfPath::Rx if uhf => {
+            RX_VHF_N.high();
+            RX_UHF_N.low();
+        }
+        RfPath::Rx => {
+            RX_UHF_N.high();
+            RX_VHF_N.low();
+        }
+        RfPath::Tx if uhf => {
+            TX_VHF.low();
+            TX_UHF.high();
+        }
+        RfPath::Tx => {
+            TX_UHF.low();
+            TX_VHF.high();
+        }
+    }
 }

@@ -1,5 +1,5 @@
 //! N8-RA685: N8-Firmware für das Retevis RA685 (GD32F3x0, BK48xx, 128x64-Display).
-//! Stand 0.1: Inbetriebnahme. Startbild, Hauptanzeige mit Doppelempfang aus dem Codeplug,
+//! Stand 0.2: Inbetriebnahme. Startbild, Hauptanzeige mit Doppelempfang aus dem Codeplug,
 //! Tastentest. Kein Senden, keine Schreibzugriffe auf das EEPROM.
 #![no_std]
 #![no_main]
@@ -16,9 +16,10 @@ mod version {
     include!(concat!(env!("OUT_DIR"), "/version.rs"));
 }
 
+use board::RfPath;
 use codeplug::Channel;
 use cortex_m_rt::entry;
-use drivers::{bk4819, eeprom, st7565};
+use drivers::{bk4815, eeprom, st7565};
 use ui::home::{Activity, Mode, Pane, State};
 
 static mut FRAME: ui::Frame = ui::Frame::new();
@@ -60,8 +61,10 @@ fn main() -> ! {
     hal::delay_us(1_500_000);
 
     let (pair, ee_ok) = load_pair();
-    bk4819::set_frequency(pair[0].rx_hz);
-    bk4819::rx_on();
+    bk4815::init();
+    let uhf = |hz: u32| hz >= 300_000_000;
+    board::rf_path(uhf(pair[0].rx_hz), RfPath::Rx);
+    bk4815::rx_on(pair[0].rx_hz, pair[0].narrow);
 
     let mut keytest = false;
     let mut selected = Pane::A;
@@ -74,20 +77,31 @@ fn main() -> ! {
                 // Code 19 lange als Umschalter zum Tastentest, bis die Belegung bekannt ist
                 19 => keytest = !keytest,
                 // vorläufig: jede andere Taste wechselt A/B
-                _ => selected = if selected == Pane::A { Pane::B } else { Pane::A },
+                _ => {
+                    selected = if selected == Pane::A {
+                        Pane::B
+                    } else {
+                        Pane::A
+                    }
+                }
             }
         }
         last_key = key;
 
         // Doppelempfang: abwechselnd auf A und B hören (alle 100 ms)
         tick = tick.wrapping_add(1);
-        let listen = if tick / 10 % 2 == 0 { &pair[0] } else { &pair[1] };
+        let listen = if tick / 10 % 2 == 0 {
+            &pair[0]
+        } else {
+            &pair[1]
+        };
         if tick % 10 == 0 && listen.rx_hz != 0 {
-            bk4819::set_frequency(listen.rx_hz);
+            board::rf_path(uhf(listen.rx_hz), RfPath::Rx);
+            bk4815::set_frequency(listen.rx_hz);
         }
 
         if keytest {
-            ui::keytest::draw(frame, key, bk4819::rssi(), ee_ok);
+            ui::keytest::draw(frame, key, bk4815::rssi(), ee_ok);
         } else {
             let st = State {
                 a: &pair[0],
